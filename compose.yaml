@@ -1,0 +1,19 @@
+services:
+  go:
+    image: golang:1.26
+    container_name: ollama-cloud-go
+    working_dir: /usr/src/app
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      GOFLAGS: -buildvcs=false
+    volumes:
+      - .:/usr/src/app:rw
+      - go-mod:/go/pkg/mod
+      - go-build:/root/.cache/go-build
+    command: sleep infinity
+
+volumes:
+  go-mod:
+  go-build:
